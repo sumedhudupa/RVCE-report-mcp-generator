@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "rvce-report-mcp"
-version = "0.1.0"
+version = "0.1.1"
 description = "MCP server for generating RVCE Experiential Learning and Project reports as formatted .docx files"
 readme = "README.md"
 license = {file = "LICENSE"}
@@ -46,9 +46,9 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/your-username/rvce-report-mcp"
-Repository = "https://github.com/your-username/rvce-report-mcp"
-Issues = "https://github.com/your-username/rvce-report-mcp/issues"
+Homepage = "https://github.com/sumedhudupa/RVCE-report-mcp-generator"
+Repository = "https://github.com/sumedhudupa/RVCE-report-mcp-generator"
+Issues = "https://github.com/sumedhudupa/RVCE-report-mcp-generator/issues"
 
 [project.scripts]
 rvce-report-mcp = "rvce_report_mcp.main:run_server"

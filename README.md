@@ -38,7 +38,7 @@ pip install rvce-report-mcp
 Or for local development:
 
 ```bash
-git clone https://github.com/your-username/rvce-report-mcp
+git clone https://github.com/sumedhudupa/RVCE-report-mcp-generator.git
 cd rvce-report-mcp
 pip install -e ".[dev]"
 ```
@@ -59,7 +59,7 @@ Add to your `.vscode/mcp.json` or user `settings.json`:
         "type": "stdio",
         "command": "rvce-report-mcp",
         "env": {
-          "MCP_TRANSPORT": "stdio"
+          "RVCE_MCP_TRANSPORT": "stdio"
         }
       }
     }
@@ -75,7 +75,7 @@ Add to your `.vscode/mcp.json` or user `settings.json`:
     "rvce-report-generator": {
       "command": "rvce-report-mcp",
       "env": {
-        "MCP_TRANSPORT": "stdio"
+        "RVCE_MCP_TRANSPORT": "stdio"
       }
     }
   }
@@ -92,21 +92,92 @@ RVCE_MCP_TRANSPORT=streamable-http RVCE_MCP_PORT=8001 rvce-report-mcp
 
 ## Usage
 
-In Copilot Agent mode (or any MCP client):
+### Prerequisites
 
-1. Attach your project folder
-2. Paste your desired TOC structure
-3. Say: **"Generate my EL report using this TOC"**
+Before generating a report:
 
-The LLM will read your project files, build the `project_context` JSON, and call the tools in order.
+1. Place your `pre_toc_template.docx` at `rvce_report_mcp/assets/pre_toc_template.docx` with all the placeholder tokens (see [Pre-TOC Template Tokens](#pre-toc-template-tokens))
+2. Configure the MCP server in your client (see [MCP Client Configuration](#mcp-client-configuration))
+3. Have your project files ready in a folder you can attach to the chat
 
-### Recommended call order
+### Quick start
+
+In Copilot Agent mode (or any MCP-compatible client):
+
+1. **Attach your project folder** to the chat context
+2. **Paste your desired TOC structure** (chapter and section titles)
+3. **Provide your team, mentor, and academic details** (see required inputs below)
+4. **Send the prompt** — the LLM reads your project files, builds the `project_context` JSON, and calls the tools in the correct order
+
+After generation, open `report_main.docx` in Word and press **`Ctrl+A` → `F9`** to populate Table of Contents page numbers.
+
+### Example prompt
+
+Copy and adapt this prompt to use with any MCP-compatible AI client:
+
+```
+Generate an experiential learning report for the given project
+using the provided MCP tools.
+
+Constraints:
+- Do not use markdown
+- Do not create files manually
+
+Execution order:
+1. Verify the report template using inspect_pretoc_template
+2. Read project files to extract section content
+3. Generate pre-TOC pages using generate_pretoc_pages
+4. Assemble the final report using create_rvce_report
+
+Sections:
+1. Introduction
+2. Problem Definition
+   2.1 Problem Statement
+3. Objectives
+   3.1 Primary Objectives
+   3.2 Secondary Objectives
+4. Methodology
+5. Tools and Techniques Used
+6. Prototype
+7. Results
+8. Conclusion and Insights
+9. References
+
+Inputs:
+- Team details: <name, USN, department, email for each member>
+- Mentor details: <name, designation, department>
+- Academic year: <e.g. 2025-26>
+- Semester: <e.g. V>
+- SDG theme: <e.g. SDG 9 - Industry, Innovation and Infrastructure>
+```
+
+### Required inputs
+
+Provide these details in your prompt or as a follow-up when the LLM asks:
+
+| Input | Description |
+|---|---|
+| Team members | Name, USN, department, and email for each student (max 5) |
+| Faculty mentor | Name, designation, and department |
+| Academic year | Short form e.g. `2025-26` |
+| Semester | Roman numeral e.g. `V` |
+| SDG theme | Sustainable Development Goal aligned with the project |
+| Project title | Full title of the EL project |
+
+### Tool execution order
 
 ```
 inspect_pretoc_template → generate_pretoc_pages → create_rvce_report
 ```
 
-After the files are created, open `report_main.docx` in Word and press **`Ctrl+A` → `F9`** to populate the Table of Contents page numbers.
+**Output files:**
+
+| File | Contents |
+|---|---|
+| `output/report_pretoc.docx` | Cover page, certificate, and declaration |
+| `output/report_main.docx` | Abstract, TOC, all chapters, and references |
+
+Merge both files in Word (or any tool) to produce the final submission-ready document.
 
 ---
 
